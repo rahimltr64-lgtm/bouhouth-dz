@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-sidebar: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-muted: #f4f5f7;
+  --bg-paper: #ffffff;
+  --ink-primary: #16171c;
+  --ink-secondary: #525560;
+  --ink-muted: #8a8f9b;
+  --border-hairline: rgba(22, 23, 28, 0.08);
+  --border-strong: rgba(22, 23, 28, 0.16);
+  --brand-primary: #0b688c;
+  --brand-primary-hover: #085472;
+  --brand-accent: #00b5ff;
+  --brand-soft: rgba(11, 104, 140, 0.08);
+  --free-badge-bg: #ecfdf5;
+  --free-badge-ink: #047857;
+  --free-badge-border: rgba(4, 120, 87, 0.2);
+}
+
+html.dark {
+  --bg-canvas: #0f1115;
+  --bg-sidebar: #14171c;
+  --bg-surface: #181b22;
+  --bg-muted: #1f232c;
+  --bg-paper: #ffffff;
+  --ink-primary: #f3f4f6;
+  --ink-secondary: #b4b9c5;
+  --ink-muted: #7c8291;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --brand-primary: #0f82ad;
+  --brand-primary-hover: #1497c7;
+  --brand-accent: #38bdf8;
+  --brand-soft: rgba(56, 189, 248, 0.12);
+  --free-badge-bg: rgba(16, 185, 129, 0.14);
+  --free-badge-ink: #34d399;
+  --free-badge-border: rgba(52, 211, 153, 0.28);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans-arabic), var(--font-sans-latin), system-ui, -apple-system, sans-serif;
+}
+
+.font-academic {
+  font-family: var(--font-serif-arabic), var(--font-sans-arabic), Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.a4-shadow {
+  box-shadow:
+    0 2px 6px rgba(22, 23, 28, 0.05),
+    0 24px 48px -24px rgba(22, 23, 28, 0.22);
+}
+
+/* Clean A4 Print Stylesheet */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 18mm 20mm 18mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #16171c !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
